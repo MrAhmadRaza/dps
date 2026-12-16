@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\OneLinkController;
+use App\Http\Controllers\Api\OneLinkTestVoucherController;
 use App\Http\Middleware\OneLinkAuth;
 use Illuminate\Support\Facades\Route;
 
@@ -19,3 +20,8 @@ Route::prefix('onelink')
         Route::post('/inquiry', 'inquiry')->name('onelink.inquiry');
         Route::post('/payment', 'payment')->name('onelink.payment');
     });
+
+// Creates the dummy vouchers for BOP's testing. Off unless ONELINK_TEST_KEY is set; refused in production.
+Route::post('/onelink-test/vouchers', [OneLinkTestVoucherController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('onelink.test-vouchers');
