@@ -41,4 +41,8 @@ return [
 
     // Requests per minute allowed from BOP.
     'rate_limit' => (int) env('ONELINK_RATE_LIMIT', 120),
+
+    // Key for POST /api/onelink-test/vouchers, which creates BOP's test vouchers (staging / local only).
+    // Empty = endpoint is off. Leave it empty in production.
+    'test_key' => env('ONELINK_TEST_KEY', ''),
 ];
