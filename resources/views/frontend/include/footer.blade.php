@@ -1,4 +1,14 @@
-@php $s = config('school'); @endphp
+@php
+    $s = config('school');
+
+    // Only accounts filled in config/school.php are shown.
+    $socialLinks = array_filter([
+        ['label' => 'Facebook',  'icon' => 'fa-facebook-f', 'url' => $s['social']['facebook'] ?? ''],
+        ['label' => 'Instagram', 'icon' => 'fa-instagram',  'url' => $s['social']['instagram'] ?? ''],
+        ['label' => 'YouTube',   'icon' => 'fa-youtube',    'url' => $s['social']['youtube'] ?? ''],
+        ['label' => 'WhatsApp',  'icon' => 'fa-whatsapp',   'url' => !empty($s['whatsapp']) ? 'https://wa.me/' . $s['whatsapp'] : ''],
+    ], fn ($link) => !empty($link['url']));
+@endphp
 <!-- ============ FOOTER ============ -->
 <footer class="dps-footer">
     <div class="container">
@@ -15,12 +25,13 @@
                     Educating the young people of Dunyapur since {{ $s['founded'] }} — with rigorous academics,
                     strong values and a campus where every child is known.
                 </p>
+                @if ($socialLinks)
                 <div class="dps-footer-social">
-                    <a href="{{ $s['social']['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="{{ $s['social']['instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="{{ $s['social']['youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://wa.me/{{ $s['whatsapp'] }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    @foreach ($socialLinks as $link)
+                    <a href="{{ $link['url'] }}" target="_blank" rel="noopener" aria-label="{{ $link['label'] }}"><i class="fa-brands {{ $link['icon'] }}"></i></a>
+                    @endforeach
                 </div>
+                @endif
             </div>
 
             <div class="col-lg-2 col-md-3 col-6">

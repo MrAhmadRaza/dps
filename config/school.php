@@ -17,7 +17,7 @@ return [
 
     'address'    => 'Multan Road, Dunyapur, District Lodhran, Punjab, Pakistan', // VERIFY
     'phone'      => '0608-304869',                      // VERIFY (placeholder)
-    'whatsapp'   => '+92000000000',                         // digits only, used for wa.me link
+    'whatsapp'   => '',                                     // digits only with country code, e.g. 923001234567; empty hides every WhatsApp button
     'email'      => 'dpsdunyapur@gmail.com',              // VERIFY (placeholder)
     'hours'      => 'Mon – Sat, 8:00 AM – 2:00 PM',         // VERIFY
     'map_query'  => 'Dunyapur Public School, Dunyapur',
@@ -55,9 +55,11 @@ return [
 
     'admissions_session' => '2026–27',
 
+    // DPS has no social accounts yet. Paste a full page link to show its icon
+    // in the footer; an empty value keeps the icon hidden.
     'social' => [
-        'facebook'  => 'https://www.facebook.com/dps-official',          // VERIFY
-        'instagram' => 'https://www.instagram.com/dps-official',         // VERIFY
-        'youtube'   => 'https://www.youtube.com/dps-official',           // VERIFY
+        'facebook'  => '',
+        'instagram' => '',
+        'youtube'   => '',
     ],
 ];

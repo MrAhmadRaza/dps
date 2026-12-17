@@ -360,7 +360,9 @@
                     <p>We welcome families who share our commitment to learning and good character. Visit the campus, meet our team and see DPS for yourself.</p>
                     <div class="dps-admissions-actions">
                         <a href="tel:{{ preg_replace('/\s+/', '', $s['phone']) }}" class="btn dps-btn dps-btn-navy"><i class="fa-solid fa-phone"></i> Call Admissions</a>
+                        @if (!empty($s['whatsapp']))
                         <a href="https://wa.me/{{ $s['whatsapp'] }}" target="_blank" rel="noopener" class="btn dps-btn dps-btn-outline"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        @endif
                     </div>
                 </div>
                 <div class="col-lg-7">

@@ -34,4 +34,20 @@ class LandingPageTest extends TestCase
             ->assertDontSee('id="leadership"', false)
             ->assertDontSee('href="#leadership"', false);
     }
+
+    public function test_social_links_are_hidden_until_they_are_configured(): void
+    {
+        config(['school.whatsapp' => '', 'school.social' => ['facebook' => '', 'instagram' => '', 'youtube' => '']]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('wa.me', false)
+            ->assertDontSee('dps-footer-social', false);
+
+        config(['school.social.facebook' => 'https://www.facebook.com/example']);
+
+        $this->get('/')
+            ->assertSee('https://www.facebook.com/example', false)
+            ->assertDontSee('fa-instagram', false);
+    }
 }
