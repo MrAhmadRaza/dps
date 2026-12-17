@@ -12,4 +12,4 @@
 <!-- AOS (scroll reveal) -->
 <link rel="stylesheet" href="{{ asset('frontend_assets/aos/aos.min.css') }}">
 <!-- Site styles -->
-<link rel="stylesheet" href="{{ asset('frontend_assets/css/style.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('frontend_assets/css/style.css') }}?v=5">

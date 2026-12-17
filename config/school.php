@@ -23,8 +23,27 @@ return [
     'map_query'  => 'Dunyapur Public School, Dunyapur',
 
     'principal'  => [
-        'name'  => 'Ch. Muhammad Amjad',
+        'name'  => 'Chaudhary Muhammad Amjad',
         'title' => 'Principal, Dunyapur Public School',
+    ],
+
+    // Shown above the Principal's message, in this order. When an officer is
+    // transferred, change the entry and replace the photo (640x800 JPG in
+    // public/frontend_assets/img; 'photo' is the file name without .jpg).
+    // Leave the list empty to hide the section.
+    'leadership' => [
+        [
+            'role'  => 'Chairman',
+            'name'  => 'Chaudhary Muhammad Ashrif',     // VERIFY spelling (Ashrif / Ashraf)
+            'post'  => 'Deputy Commissioner, Lodhran',
+            'photo' => 'chairman',
+        ],
+        [
+            'role'  => 'Secretary',
+            'name'  => 'Muhammad Junaid Khan',
+            'post'  => 'Assistant Commissioner, Dunyapur',
+            'photo' => 'secretary',
+        ],
     ],
 
     // Headline numbers shown under the hero ("years of legacy" is computed

@@ -153,6 +153,42 @@
     </div>
 </section>
 
+{{-- ============ SCHOOL LEADERSHIP ============ --}}
+@if (!empty($s['leadership']))
+<section class="dps-section dps-leadership" id="leadership" aria-labelledby="leadershipTitle">
+    <div class="container">
+        <div class="row align-items-start gy-5 gx-lg-5">
+            <div class="col-lg-5 dps-leadership-text" data-aos="fade-up">
+                <span class="dps-eyebrow">School Leadership</span>
+                <h2 class="dps-title" id="leadershipTitle">Guiding us in our mission</h2>
+                <p class="dps-lead">
+                    Behind every confident student is a school with a clear purpose, and leaders who
+                    keep it on course.
+                </p>
+                <p>
+                    Our Chairman and Secretary guide DPS in its promise to every family: sound
+                    knowledge, good discipline and the chance for each child to succeed.
+                </p>
+            </div>
+            <div class="col-lg-7">
+                <div class="dps-leaders">
+                    @foreach ($s['leadership'] as $leader)
+                        <figure class="dps-leader" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
+                            <img src="{{ $img($leader['photo']) }}" alt="Portrait of {{ $leader['name'] }}" width="640" height="800" loading="lazy">
+                            <figcaption>
+                                <span class="dps-leader-role">{{ $leader['role'] }}</span>
+                                <strong>{{ $leader['name'] }}</strong>
+                                <span class="dps-leader-post">{{ $leader['post'] }}</span>
+                            </figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ============ PRINCIPAL'S MESSAGE ============ --}}
 <section class="dps-section dps-principal" id="principal">
     <div class="container">
