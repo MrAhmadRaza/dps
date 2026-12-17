@@ -27,6 +27,9 @@
                 <h6 class="dps-footer-heading">The School</h6>
                 <ul class="dps-footer-links">
                     <li><a href="#about">About DPS</a></li>
+                    @if (!empty($s['leadership']))
+                    <li><a href="#leadership">School Leadership</a></li>
+                    @endif
                     <li><a href="#principal">Principal's Message</a></li>
                     <li><a href="#academics">Academics</a></li>
                     <li><a href="#campus">Campus Life</a></li>
