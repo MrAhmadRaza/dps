@@ -35,7 +35,7 @@ return [
     'leadership' => [
         [
             'role'  => 'Chairman',
-            'name'  => 'Chaudhary Muhammad Ashrif',     // VERIFY spelling (Ashrif / Ashraf)
+            'name'  => 'Chaudhary Muhammad Ashraf',
             'post'  => 'Deputy Commissioner, Lodhran',
             'photo' => 'chairman',
             'line'    => 'A good school lifts the whole community.',
