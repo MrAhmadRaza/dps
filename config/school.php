@@ -30,19 +30,30 @@ return [
     // Shown above the Principal's message, in this order. When an officer is
     // transferred, change the entry and replace the photo (640x800 JPG in
     // public/frontend_assets/img; 'photo' is the file name without .jpg).
-    // Leave the list empty to hide the section.
+    // 'line' and 'message' are in the school's voice ("we"), not quotes from the
+    // officer. Leave the list empty to hide the section.
     'leadership' => [
         [
             'role'  => 'Chairman',
             'name'  => 'Chaudhary Muhammad Ashrif',     // VERIFY spelling (Ashrif / Ashraf)
             'post'  => 'Deputy Commissioner, Lodhran',
             'photo' => 'chairman',
+            'line'    => 'A good school lifts the whole community.',
+            'message' => [
+                'At DPS, we see education as a shared responsibility. When the school, parents and the community work together, every child gets a fair chance to learn, grow and move ahead.',
+                'Our aim is simple: a school where knowledge is valued, discipline is a habit and success is within reach of every student.',
+            ],
         ],
         [
             'role'  => 'Secretary',
             'name'  => 'Muhammad Junaid Khan',
             'post'  => 'Assistant Commissioner, Dunyapur',
             'photo' => 'secretary',
+            'line'    => 'Great schools are built one good day at a time.',
+            'message' => [
+                'Punctual classes, prepared teachers and a safe, clean campus may seem like small things, but together they shape how a child learns. We take care to get them right every day.',
+                'We also want every parent to feel heard. Your trust and your suggestions help us make DPS better for the children of Dunyapur.',
+            ],
         ],
     ],
 

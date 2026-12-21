@@ -153,38 +153,34 @@
     </div>
 </section>
 
-{{-- ============ SCHOOL LEADERSHIP ============ --}}
+{{-- ============ SCHOOL LEADERSHIP (one row per person, above the Principal) ============ --}}
 @if (!empty($s['leadership']))
 <section class="dps-section dps-leadership" id="leadership" aria-labelledby="leadershipTitle">
     <div class="container">
-        <div class="row align-items-start gy-5 gx-lg-5">
-            <div class="col-lg-5 dps-leadership-text" data-aos="fade-up">
-                <span class="dps-eyebrow">School Leadership</span>
-                <h2 class="dps-title" id="leadershipTitle">Guiding us in our mission</h2>
-                <p class="dps-lead">
-                    Behind every confident student is a school with a clear purpose, and leaders who
-                    keep it on course.
-                </p>
-                <p>
-                    Our Chairman and Secretary guide DPS in its promise to every family: sound
-                    knowledge, good discipline and the chance for each child to succeed.
-                </p>
-            </div>
-            <div class="col-lg-7">
-                <div class="dps-leaders">
-                    @foreach ($s['leadership'] as $leader)
-                        <figure class="dps-leader" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
-                            <img src="{{ $img($leader['photo']) }}" alt="Portrait of {{ $leader['name'] }}" width="640" height="800" loading="lazy">
-                            <figcaption>
-                                <span class="dps-leader-role">{{ $leader['role'] }}</span>
-                                <strong>{{ $leader['name'] }}</strong>
-                                <span class="dps-leader-post">{{ $leader['post'] }}</span>
-                            </figcaption>
-                        </figure>
+        <div class="dps-section-head text-center" data-aos="fade-up">
+            <span class="dps-eyebrow">School Leadership</span>
+            <h2 class="dps-title" id="leadershipTitle">Guiding us in our mission</h2>
+        </div>
+        @foreach ($s['leadership'] as $leader)
+            <div class="row align-items-start gy-5 gx-lg-5 dps-leader">
+                <div class="col-lg-4 col-md-6 mx-auto {{ $loop->even ? 'order-lg-2' : '' }}" data-aos="fade-up">
+                    <figure class="dps-principal-photo">
+                        <img src="{{ $img($leader['photo']) }}" alt="Portrait of {{ $leader['name'] }}" width="640" height="800" loading="lazy">
+                    </figure>
+                </div>
+                <div class="col-lg-8 dps-leader-text" data-aos="fade-up" data-aos-delay="100">
+                    <span class="dps-eyebrow">{{ $leader['role'] }}</span>
+                    <h3>{{ $leader['name'] }}</h3>
+                    <span class="dps-leader-post">{{ $leader['post'] }}</span>
+                    @if (!empty($leader['line']))
+                        <p class="dps-leader-line">{{ $leader['line'] }}</p>
+                    @endif
+                    @foreach ($leader['message'] ?? [] as $paragraph)
+                        <p>{{ $paragraph }}</p>
                     @endforeach
                 </div>
             </div>
-        </div>
+        @endforeach
     </div>
 </section>
 @endif
