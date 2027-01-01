@@ -305,6 +305,80 @@
     </div>
 </section>
 
+{{-- ============ EVENTS (managed in the staff portal: Website > Events) ============ --}}
+@php $eventsBlock = \App\Services\Events\HomeEvents::load(); @endphp
+@if ($eventsBlock['events']->isNotEmpty())
+<section class="dps-section dps-events" id="events" aria-labelledby="eventsTitle">
+    <div class="container">
+        <div class="dps-section-head d-lg-flex align-items-end justify-content-between" data-aos="fade-up">
+            <div>
+                <span class="dps-eyebrow">Events</span>
+                <h2 class="dps-title" id="eventsTitle">{{ $eventsBlock['heading'] }}</h2>
+            </div>
+            @if ($eventsBlock['slogan'])
+                <p class="dps-section-sub">{{ $eventsBlock['slogan'] }}</p>
+            @endif
+        </div>
+
+        @foreach ($eventsBlock['events'] as $event)
+            @php
+                $group  = 'event-' . $event->id;
+                $photos = $event->photos;
+                $date   = $event->event_date?->format('j F Y');
+                $label  = fn ($photo) => $photo->caption ?: $event->title;
+            @endphp
+
+            @if ($loop->first)
+                {{-- Newest event: photo mosaic with its details --}}
+                <article class="dps-event-feature" data-aos="fade-up">
+                    <div class="dps-event-mosaic count-{{ min($photos->count(), 5) }}">
+                        @foreach ($photos as $photo)
+                            @php $more = $loop->index === 4 ? $photos->count() - 5 : 0; @endphp
+                            <button type="button" class="dps-gallery-item dps-event-tile" data-group="{{ $group }}" data-full="{{ $photo->url() }}" data-caption="{{ $label($photo) }}" @if ($loop->index > 4) hidden @endif>
+                                <img src="{{ $photo->thumbUrl() }}" alt="{{ $label($photo) }}" loading="lazy" @if ($photo->width) width="{{ $photo->width }}" height="{{ $photo->height }}" @endif>
+                                @if ($more > 0)
+                                    <span class="dps-event-more">+{{ $more }}</span>
+                                @else
+                                    <span class="dps-gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+                                @endif
+                            </button>
+                        @endforeach
+                    </div>
+                    <div class="dps-event-body">
+                        @if ($date)<span class="dps-program-tag"><i class="fa-regular fa-calendar"></i> {{ $date }}</span>@endif
+                        <h3>{{ $event->title }}</h3>
+                        @if ($event->summary)<p>{{ $event->summary }}</p>@endif
+                        <button type="button" class="btn dps-btn dps-btn-outline" data-open-group="{{ $group }}">
+                            <i class="fa-regular fa-images"></i> View {{ $photos->count() }} {{ Str::plural('photo', $photos->count()) }}
+                        </button>
+                    </div>
+                </article>
+                @if (!$loop->last)<div class="row g-4 dps-event-more-row">@endif
+            @else
+                {{-- Older events: one card each --}}
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ ($loop->index - 1) * 100 }}">
+                    <article class="dps-event-card">
+                        @foreach ($photos as $photo)
+                            <button type="button" class="dps-gallery-item dps-event-card-img" data-group="{{ $group }}" data-full="{{ $photo->url() }}" data-caption="{{ $label($photo) }}" @unless ($loop->first) hidden @endunless>
+                                <img src="{{ $photo->thumbUrl() }}" alt="{{ $label($photo) }}" loading="lazy" @if ($photo->width) width="{{ $photo->width }}" height="{{ $photo->height }}" @endif>
+                                <span class="dps-gallery-zoom"><i class="fa-solid fa-expand"></i></span>
+                            </button>
+                        @endforeach
+                        <div class="dps-event-card-body">
+                            @if ($date)<span class="dps-program-tag">{{ $date }}</span>@endif
+                            <h3>{{ $event->title }}</h3>
+                            @if ($event->summary)<p>{{ $event->summary }}</p>@endif
+                            <button type="button" class="dps-link" data-open-group="{{ $group }}">View {{ $photos->count() }} {{ Str::plural('photo', $photos->count()) }} <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </article>
+                </div>
+                @if ($loop->last)</div>@endif
+            @endif
+        @endforeach
+    </div>
+</section>
+@endif
+
 {{-- ============ PARENT PORTAL ============ --}}
 <section class="dps-section dps-portal" id="portal">
     <div class="container">

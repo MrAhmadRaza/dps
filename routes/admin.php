@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\Auth\AdminSignInController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ChallanController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\HeadCategoryController;
 use App\Http\Controllers\Admin\ParantController;
 use App\Http\Controllers\Admin\Setting;
@@ -127,6 +128,17 @@ Route::prefix('admin')->as('admin.')->group(function () {
             Route::get('/account/categories/editheadCategory/{id}', 'editHeadCategory')->name('categories.edithead');
             Route::post('/account/categories/updateheadCategory/{id}', 'updateHeadCategory')->name('categories.updatehead');
             Route::delete('/account/categories/destroyheadCategory/{id}', 'destroyHeadCategory')->name('categories.destroyhead');
+        });
+
+        /** Website: events on the landing page */
+        Route::controller(EventController::class)->group(function () {
+            Route::get('/events', 'index')->name('events.index');
+            Route::post('/events/section', 'updateSection')->name('events.section');
+            Route::get('/events/create', 'create')->name('events.create');
+            Route::post('/events', 'store')->name('events.store');
+            Route::get('/events/{event}/edit', 'edit')->whereNumber('event')->name('events.edit');
+            Route::put('/events/{event}', 'update')->whereNumber('event')->name('events.update');
+            Route::delete('/events/{event}', 'destroy')->whereNumber('event')->name('events.destroy');
         });
 
         /** General settings */
