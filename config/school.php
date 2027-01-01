@@ -66,6 +66,22 @@ return [
 
     'admissions_session' => '2026–27',
 
+    // Events section on the landing page. Events are managed in the staff
+    // portal (Website > Events); the heading and slogan here are only used
+    // until the office saves its own there.
+    'events' => [
+        'heading'       => 'Moments that make us proud',
+        'slogan'        => 'Sports days, celebrations and achievements from life at DPS.',
+        'on_home'       => 4,                // newest published events shown on the landing page
+        'max_photos'    => 30,               // per event
+        'upload_dir'    => 'upload/events',  // inside public/
+        'max_upload_kb' => 10240,            // per photo, before compression
+        'max_edge'      => 1600,             // full-size photo, longest side in px
+        'quality'       => 75,               // JPEG quality, full size
+        'thumb_edge'    => 720,              // thumbnail used on the landing page
+        'thumb_quality' => 70,
+    ],
+
     // DPS has no social accounts yet. Paste a full page link to show its icon
     // in the footer; an empty value keeps the icon hidden.
     'social' => [

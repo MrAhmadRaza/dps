@@ -3,4 +3,4 @@
 <!-- AOS (scroll reveal) -->
 <script src="{{ asset('frontend_assets/aos/aos.min.js') }}"></script>
 <!-- Site behaviour -->
-<script src="{{ asset('frontend_assets/js/site.js') }}?v=2"></script>
+<script src="{{ asset('frontend_assets/js/site.js') }}?v=3"></script>

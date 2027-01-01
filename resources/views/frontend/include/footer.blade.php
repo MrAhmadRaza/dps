@@ -44,6 +44,7 @@
                     <li><a href="#principal">Principal's Message</a></li>
                     <li><a href="#academics">Academics</a></li>
                     <li><a href="#campus">Campus Life</a></li>
+                    <li><a href="#events">Events</a></li>
                     <li><a href="#gallery">Gallery</a></li>
                 </ul>
             </div>

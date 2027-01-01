@@ -33,6 +33,9 @@ class Navigation
                 ['label' => 'Categories', 'icon' => 'fa-layer-group', 'route' => 'admin.categories.index', 'active' => ['admin.categories.*']],
                 ['label' => 'Cashbook report', 'icon' => 'fa-book', 'route' => 'admin.reports.print', 'active' => ['admin.reports.*']],
             ],
+            'Website' => [
+                ['label' => 'Events', 'icon' => 'fa-images', 'route' => 'admin.events.index', 'active' => ['admin.events.*']],
+            ],
             'System' => [
                 ['label' => 'Settings', 'icon' => 'fa-gear', 'route' => 'admin.general-settings.index', 'active' => ['admin.general-settings.*']],
             ],

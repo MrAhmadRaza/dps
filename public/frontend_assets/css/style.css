@@ -420,6 +420,46 @@ img { max-width: 100%; display: block; }
 }
 
 /* =========================================================================
+   EVENTS (managed in the staff portal)
+   ========================================================================= */
+.dps-event-feature {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 1rem + 2vw, 3rem); align-items: center;
+}
+.dps-event-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(110px, 8vw + 40px, 170px); gap: .65rem; }
+.dps-event-mosaic .dps-event-tile:first-child { grid-column: span 2; grid-row: span 2; }
+.dps-event-mosaic.count-1 .dps-event-tile:first-child { grid-column: span 4; }
+.dps-event-mosaic.count-2 .dps-event-tile { grid-column: span 2; grid-row: span 2; }
+.dps-event-mosaic.count-3 .dps-event-tile:not(:first-child) { grid-column: span 2; }
+.dps-event-mosaic.count-4 .dps-event-tile:nth-child(4) { grid-column: span 2; }
+.dps-event-tile[hidden] { display: none; }
+.dps-event-more {
+    position: absolute; inset: 0; display: grid; place-items: center; background: rgba(6, 26, 58, .55);
+    color: #fff; font-family: var(--font-display); font-size: 1.9rem; font-weight: 600;
+}
+.dps-event-body h3 { font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 600; line-height: 1.2; margin: .5rem 0 1rem; }
+.dps-event-body p { font-size: 1.03rem; margin-bottom: 1.5rem; }
+.dps-event-body .dps-program-tag i { margin-right: .35rem; }
+.dps-event-more-row { margin-top: 2.5rem; }
+.dps-event-card { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.dps-event-card-img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 0; }
+.dps-event-card-img[hidden] { display: none; }
+.dps-event-card-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.dps-event-card-body h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin: .4rem 0 .6rem; }
+.dps-event-card-body p { font-size: .95rem; margin-bottom: 1rem; }
+.dps-event-card-body .dps-link { margin-top: auto; }
+button.dps-link { background: none; border: 0; border-bottom: 1px solid var(--gold); padding: 0 0 2px; cursor: pointer; }
+@media (max-width: 991.98px) {
+    .dps-event-feature { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+    .dps-event-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; gap: .5rem; }
+    .dps-event-mosaic .dps-event-tile:first-child { grid-column: span 2; grid-row: span 2; }
+    .dps-event-mosaic .dps-event-tile { grid-column: span 1 !important; grid-row: span 1 !important; }
+    .dps-event-mosaic .dps-event-tile:first-child { grid-column: span 2 !important; grid-row: span 2 !important; }
+    .dps-event-mosaic.count-2 .dps-event-tile:nth-child(2), .dps-event-mosaic.count-4 .dps-event-tile:nth-child(4) { grid-column: span 2 !important; }
+}
+
+/* =========================================================================
    PARENT PORTAL
    ========================================================================= */
 .dps-portal { background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 60%, var(--brand) 140%); color: rgba(255, 255, 255, .8); overflow: hidden; }
